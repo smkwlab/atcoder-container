@@ -24,12 +24,14 @@ defmodule Main.MixProject do
       {:bitset, ">= 0.0.0"},
       {:collections, ">= 0.0.0"},
       {:decimal, ">= 0.0.0"},
-      {:exla, ">= 0.0.0"},
+      # nx/exla are held on the 0.10 series: exla 1.1.0 (xla 0.11.0) fails to
+      # compile with the g++-13 this image builds with.
+      {:exla, "~> 0.10.0"},
       {:flow, ">= 0.0.0"},
       {:libgraph, ">= 0.0.0"},
       {:matrex, ">= 0.0.0"},
       {:math, ">= 0.0.0"},
-      {:nx, ">= 0.0.0"},
+      {:nx, "~> 0.10.0"},
       {:picosat_elixir, ">= 0.0.0"},
       {:prime, ">= 0.0.0"},
       {:ratio, ">= 0.0.0"},
