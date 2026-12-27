@@ -30,6 +30,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Default for the jobs that set no permissions of their own
+# (determine-strategy, build-summary). The jobs that push images declare
+# packages: write themselves, and a job-level block replaces this one.
+permissions:
+  contents: read
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository_owner }}/atcoder-container
